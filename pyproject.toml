@@ -1,0 +1,63 @@
+[project]
+name = "plan-chat"
+version = "0.1.0"
+description = "Unofficial desktop app for Microsoft To Do, with an AI planner that breaks tasks into steps."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ThaiLe011094" }]
+requires-python = ">=3.12"
+keywords = ["microsoft-to-do", "todo", "tasks", "planner", "ai", "llm", "flet", "desktop"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Scheduling",
+]
+dependencies = [
+    "flet[desktop]>=1.1.2",
+    "httpx>=0.28.1",
+    "keyring>=25.7.0",
+    "msal>=1.39.0",
+    "platformdirs>=4.3",
+    "tzlocal>=5.4.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/ThaiLe011094/Unofficial-Microsoft-Todo"
+Documentation = "https://github.com/ThaiLe011094/Unofficial-Microsoft-Todo/blob/main/docs/user-guide.md"
+Issues = "https://github.com/ThaiLe011094/Unofficial-Microsoft-Todo/issues"
+Changelog = "https://github.com/ThaiLe011094/Unofficial-Microsoft-Todo/blob/main/CHANGELOG.md"
+
+[project.scripts]
+plan-chat = "plan_chat.main:run"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["plan_chat"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# The prompt's example action is one JSON line, as models are asked to produce it.
+"plan_chat/llm/prompts.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

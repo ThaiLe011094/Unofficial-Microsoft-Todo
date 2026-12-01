@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# App runtime data (local DB, token cache, logs)
+/data/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/

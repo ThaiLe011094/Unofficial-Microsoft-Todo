@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/ThaiLe011094/Unofficial-Microsoft-Todo/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
+  - name: How to use Plan Chat
+    url: https://github.com/ThaiLe011094/Unofficial-Microsoft-Todo/blob/main/docs/user-guide.md
+    about: The user guide explains every feature.

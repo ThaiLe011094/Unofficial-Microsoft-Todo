@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+if [ -f /etc/NIXOS ]; then
+    if ! command -v nix-shell >/dev/null 2>&1; then
+        echo "This looks like NixOS, but 'nix-shell' isn't on PATH. Install Nix (or fix PATH) and re-run ./run." >&2
+        exit 1
+    fi
+    # The Flet desktop client is a prebuilt (non-Nix) binary; on NixOS it needs
+    # GTK/graphics libraries made available through nix-ld. shell.nix declares
+    # them and points nix-ld at them via NIX_LD_LIBRARY_PATH.
+    exec nix-shell shell.nix --run "uv run python -m plan_chat.main"
+fi
+
+set +e
+output=$(uv run python -m plan_chat.main 2>&1)
+status=$?
+set -e
+echo "$output"
+
+if [ $status -ne 0 ] && echo "$output" | grep -q "error while loading shared libraries"; then
+    missing=$(echo "$output" | grep "error while loading shared libraries" | sed -E 's/.*libraries: ([^ :]+):.*/\1/')
+    cat >&2 <<EOF
+
+The desktop UI needs a system library that isn't installed: ${missing:-a GTK/graphics library}.
+Install the GTK3/libsecret runtime libraries with your distro's package manager, e.g.:
+  Debian/Ubuntu: sudo apt install libgtk-3-0 libsecret-1-0 libepoxy0
+  Fedora:        sudo dnf install gtk3 libsecret libepoxy
+  Arch:          sudo pacman -S gtk3 libsecret libepoxy
+Then re-run ./run.
+EOF
+    exit 1
+fi
+
+exit $status

@@ -1,0 +1,83 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please leave out personal details: task names, email addresses,
+        account names, API keys and tokens. Security problems should be reported privately instead,
+        as described in [SECURITY.md](https://github.com/ThaiLe011094/Unofficial-Microsoft-Todo/blob/main/SECURITY.md).
+
+        The [troubleshooting guide](https://github.com/ThaiLe011094/Unofficial-Microsoft-Todo/blob/main/docs/troubleshooting.md)
+        covers common problems.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: And what did you expect to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Plan Chat?
+      options:
+        - Installing or starting
+        - Signing in
+        - Syncing with Microsoft To Do
+        - Lists and tasks
+        - AI planner
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - Windows
+        - macOS
+    validations:
+      required: true
+  - type: input
+    id: os-details
+    attributes:
+      label: OS details
+      placeholder: e.g. Ubuntu 24.04, GNOME on Wayland
+  - type: input
+    id: version
+    attributes:
+      label: Plan Chat version or commit
+      description: The version in pyproject.toml, or the output of `git rev-parse --short HEAD`.
+  - type: input
+    id: ai-provider
+    attributes:
+      label: AI provider and model, if it's about the AI planner
+      placeholder: e.g. LM Studio with qwen2.5-7b-instruct
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal output
+      description: Start Plan Chat from a terminal and paste any errors. Remove personal details first.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues for this problem.
+          required: true
+        - label: I removed personal details (task names, emails, keys, tokens).
+          required: true
